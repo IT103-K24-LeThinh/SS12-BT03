@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.6'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.re'
+version = '0.0.1-SNAPSHOT'
+description = 'SS01-BT01'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+// Khai báo sai cách khiến thư viện ko hoạt động đúng
+// Vì lombok cần compileOnly chứ ko phải runtimeOnly
+//    runtimeOnly('org.projectlombok:lombok')
+
+    // Tại sao trong Spring Boot, khi thêm các thư viện thuộc hệ sinh thái Spring, chúng ta thường không cần ghi rõ số phiên bản (version)?
+    // Vì Spring Boot đã tự quản lý các version dependency giúp tương thích
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
